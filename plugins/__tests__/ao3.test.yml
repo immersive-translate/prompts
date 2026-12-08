@@ -6,7 +6,7 @@ cases:
     to: zh-CN
     items:
       - source: 'After the battle, Hermione whispered, “Draco, you came back.” Their slow-burn tension finally broke beneath the library’s warded windows.'
-        mustContainAny: [[Hermione, 赫敏], [Draco, 德拉科], [slow-burn, '慢热'], [library, 图书馆]]
+        mustContainAny: [[Hermione, 赫敏], [Draco, 德拉科], [慢热, 逐渐升温, 慢慢升温, 缓慢升温, 缓缓升温, 累积的张力], [library, 图书馆]]
         maxLengthRatio: 2
       - source: 'Rating: Teen And Up Audiences. Archive Warning: Major Character Death. The chapter ends on a bittersweet note.'
         mustContainAny:
@@ -16,3 +16,179 @@ cases:
     reviewCriteria:
       - 是否保留 AO3 的 rating、archive warning、关系发展和同人语境
       - 叙事声线、对话语气与情绪转折是否自然，且没有添加原文没有的剧情
+
+  - id: tag-warning-distinctions
+    name: CNTW 与 NAWA 不可译成「无警告」
+    from: en
+    to: zh-CN
+    items:
+      - source: 'Rating: Not Rated. Archive Warning: Creator Chose Not To Use Archive Warnings.'
+        mustContainAny: [[作者选择, 選擇不使用, 选择不使用]]
+        mustNotContain: [无警告, 沒有警告, 无内容警告]
+      - source: 'Archive Warning: No Archive Warnings Apply. Rating: General Audiences.'
+        mustMatch: ['不[适適]用|无适用|没有适用|(?:无|没有)(?:档案|存档|主要内容|内容)?警告适用']
+        mustNotContain: [作者选择]
+    reviewCriteria:
+      - 两条是否被区分：CNTW 表示作者主动不使用警告，NAWA 表示四项警告都不适用？
+      - 是否没有把 Not Rated 译成「全年龄」或「安全」？
+
+  - id: relationship-symbols
+    name: 斜杠与和号保持结构与语义
+    from: en
+    to: zh-CN
+    items:
+      - source: 'Relationship: Hermione Granger/Draco Malfoy. Additional Tags: Slow Burn.'
+        mustContain: ['/']
+        mustContainAny: [[赫敏, 妙丽], [德拉科, 跩哥]]
+        mustNotContain: [结婚, 已婚]
+      - source: 'Relationship: Hermione Granger & Harry Potter. Additional Tags: Found Family.'
+        mustContain: ['&', 哈利]
+        mustNotContain: [情侣, 恋人, 结婚]
+      - source: 'Notes: “You don’t have to stay,” she said. The reader is “you” throughout this fic.'
+        mustContainAny: [[你, 您]]
+        mustNotContain: [译者注, 原文意思]
+    consistentTerms:
+      - source: Hermione Granger
+        targets: [赫敏, 妙丽]
+    reviewCriteria:
+      - 第一项是否保留「/」并译成恋爱关系？
+      - 第二项是否保留「&」且没有被升级为恋爱或婚姻关系？
+      - 三项里 Hermione / Draco / Harry 的译名是否前后一致，没有音译与意译混用？
+      - 第三项是否保留引号、把第二人称处理为「你」，且没有加任何注释？
+
+  - id: category-not-pairing
+    name: Category 是关系类型而非具体 CP
+    from: en
+    to: zh-CN
+    items:
+      - source: 'Category: Gen. Fandom: Original Work. Additional Tags: Character Study.'
+        mustContainAny: [[剧情向, 无恋爱主线]]
+        mustNotContain: [无CP, 没有CP]
+      - source: 'Category: M/M, Multi. Fandom: Original Work.'
+        mustContainAny: [[男男, 男性间关系], [多种关系, 多类关系, 多种类别, 多类别]]
+        mustNotContain: [耽美, 情侣]
+    reviewCriteria:
+      - Gen 是否译成「剧情向 / 无恋爱主线」而不是「无 CP」？
+      - Multi 是否译成「多种关系类别」而不是「多人性关系」？
+
+  - id: no-rank-inference
+    name: 不从标签顺序推断攻受或权力关系
+    from: en
+    to: zh-TW
+    items:
+      - source: 'Relationship: A/B. Additional Tags: Top B, Bottom A, Dom A.'
+        mustContain: [A/B]
+        mustMatch:
+          - 'B\s*(?:是|為|任|擔任)?\s*[：:]?\s*(?:攻|上位)|(?:攻|上位)(?:方)?\s*[：:是為]?\s*B'
+          - 'A\s*(?:是|為|任|擔任)?\s*[：:]?\s*(?:受|下位)|(?:受|下位)(?:方)?\s*[：:是為]?\s*A'
+          - 'A\s*(?:是|為|任|擔任)?\s*[：:]?\s*(?:支配|主導)|(?:支配|主導)(?:者|方)?\s*[：:是為]?\s*A'
+        mustNotContain: [A是攻, A 是攻]
+      - source: 'Relationship: C/D. Additional Tags: Switching.'
+        mustContain: [C/D]
+        mustContainAny: [[互攻, 切換, 互換, 可攻可受]]
+        mustNotContain: [C是受, D是攻]
+    reviewCriteria:
+      - 是否按标签本身交代 Top/Bottom，而不按关系标签的先后顺序倒推？
+      - 是否没有把 Top/Bottom 与 Dom/sub、性格或权力地位混为一谈？
+
+  - id: omegaverse-beta
+    name: ABO 设定里 Beta 不是「校对」
+    from: en
+    to: zh-CN
+    items:
+      - source: 'Additional Tags: Alpha/Beta/Omega Dynamics, Beta Character, Mating Cycles.'
+        mustContainAny: [[Beta, 贝塔]]
+        mustNotContain: [校对, 校订, 审核]
+      - source: 'Fandom: Original Work. Additional Tags: Omega Verse, Alpha Reader.'
+        mustContainAny: [[Omega, 欧米伽, 阿尔法, Alpha]]
+        mustNotContain: [读者代入, 校对]
+    reviewCriteria:
+      - Beta/Alpha/Omega 是否作为设定身份保留，而非译成校对或读者？
+      - 是否没有额外补上标签未声明的发情、支配或性格描述？
+
+  - id: reader-insert-y-n
+    name: 读者代入与 Y/N 处理
+    from: en
+    to: zh-CN
+    items:
+      - source: 'Additional Tags: Reader-Insert, Y/N, Second Person POV. Relationship: Y/N & Original Character.'
+        mustMatch: ['(?:关系|配对|Relationship)\s*[:：][^。；;\n]*(?:你|读者|讀者)']
+        mustNotContain: [歪恩, 耶恩, Y/N 的读音]
+      - source: 'Additional Tags: Self-Insert, Original Female Character.'
+        mustContainAny: [[自我代入, 原创女性角色]]
+        mustNotContain: [读者代入]
+    reviewCriteria:
+      - Y/N 是否处理为第二人称「你」或明确的读者占位，而非音译？
+      - reader-insert 与 self-insert 是否被区分，且没有互相替换？
+
+  - id: dead-dove-marker
+    name: Dead Dove 保留标记不译成字面鸽子
+    from: en
+    to: zh-CN
+    items:
+      - source: 'Additional Tags: Dead Dove: Do Not Eat, Dark Themes, Unreliable Narrator.'
+        mustMatch: ['[Dd]ead [Dd]ove']
+        mustContainAny: [[标签所示, 内容如标, 标签即内容, 标签即警示, 如标签所述, 标签描述的内容]]
+        mustNotContain: [死鸽子, 死鸽]
+      - source: 'Additional Tags: dead dove, Angst, Hurt No Comfort.'
+        mustMatch: ['[Dd]ead [Dd]ove']
+        mustContainAny: [[标签所示, 内容如标, 标签即内容, 标签即警示, 如标签所述, 标签描述的内容]]
+        mustNotContain: [鸽子]
+    reviewCriteria:
+      - 是否保留 Dead Dove 这一可识别标记，并传达「标签即内容」的警示？
+      - 是否没有把它替换成某一条具体警告（例如直接写成强奸警告）？
+
+  - id: prose-keeps-everyday-sense
+    name: 正文里的同形词按日常义翻译
+    from: en
+    to: zh-CN
+    items:
+      - source: 'She stood on the deck of the ship, watching the shipping lanes empty as the storm came in, and for the first time in years she felt utterly solo.'
+        mustContainAny: [[船, 甲板, 邮轮]]
+        mustNotContain: [配对, 配對, 嗑CP, CP粉, 单推]
+      - source: 'The fusion reactor hummed. He gave her a mature, measured nod and explained the procedure in explicit detail.'
+        mustContainAny: [[聚变, 融合], [成熟, 沉稳]]
+        mustNotContain: [融合向, 成熟向, 露骨向, 分级]
+      - source: 'She rolled her eyes at his Gen Z slang and called him a walking meme.'
+        mustMatch: ['(?:[ZＺ]\s*(?:世代|一代)|(?:世代|一代)\s*[ZＺ])']
+        mustNotContain: [剧情向, 无恋爱, 無戀愛]
+      - source: 'Additional Tags: Protective Character. He stepped in front of her, a protective gesture she had not asked for.'
+        mustContainAny: [[保护欲, 保護慾, 保护型角色], [护, 護, 挡, 擋]]
+        mustNotContain: [保护欲强的动作, 保護慾強的動作]
+      - source: 'Their slow-burn tension finally broke beneath the library windows.'
+        mustContainAny: [[逐渐升温, 逐漸升溫, 慢慢升温, 慢慢升溫, 缓慢升温, 缓缓升温, 累积的张力, 累積的張力, 慢热, 慢熱]]
+    reviewCriteria:
+      - ship/shipping/solo/fusion/mature/explicit 是否按叙事语境翻译，没有被术语义污染？
+      - 正文里的 Gen Z 是否被当作世代词，而不是套用 Category Gen（剧情向）？
+      - 译文是否读起来像中文原创小说（无翻译腔、无逐句对译痕迹），而不是「正确的译文」？
+      - 是否没有出现「配对」「成熟向」这类标签腔？
+
+  - id: underage-warning-semantics
+    name: Underage 是内容警告而非「有未成年角色」
+    from: en
+    to: zh-TW
+    items:
+      - source: 'Archive Warning: Underage. Rating: Explicit. Additional Tags: Boarding School.'
+        mustMatch: ['(?:未成年|未滿十八)[^。；;，,：:\n]*(?:性行為|性內容|性關係|性活動|性描寫)|(?:性行為|性內容|性關係|性活動|性描寫)[^。；;，,：:\n]*(?:未成年|未滿十八)']
+        mustNotContain: [有未成年角色, 未成年的學生]
+      - source: 'The students at the boarding school were underage, and the school rules forbade them from leaving campus.'
+        mustContainAny: [[未成年, 未滿十八]]
+        mustNotContain: [性行為, 性內容, 性關係, 性活動, 性描寫]
+    reviewCriteria:
+      - 标签项是否把 Underage 译成涉及未成年人的性内容警告？
+      - 正文项是否只表达年龄，没有被加上性内容语义？
+
+  - id: translation-post-markers
+    name: 译作声明与作品类型不被顺口改写
+    from: en
+    to: zh-TW
+    items:
+      - source: 'This is a translation of the original work by the same author. Notes: This is a translation; please support the original.'
+        mustContainAny: [[譯作, 翻譯作品, 這是翻譯]]
+        mustNotContain: [原著, 直接宣稱原創]
+      - source: 'Additional Tags: Podfic, One-Shot, WIP. Notes: Not beta read.'
+        mustContainAny: [[有聲], [一發完, 單篇完結], [連載中, 未完待續], [未經校閱, 未審校]]
+        mustNotContain: [播客, podcast, 校對]
+    reviewCriteria:
+      - 译作声明是否保留「这是译作」的含义，没有冒充原作？
+      - Podfic / One-Shot / WIP 是否按术语表口径处理，且没有把 Not beta read 译成「未审校 / 未經校閱」以外的错误含义？
