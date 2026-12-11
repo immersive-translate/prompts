@@ -1,34 +1,12 @@
 id: ao3
-version: 1.1.7
+version: 1.1.6
 extensionVersion: 1.4.10
 priority: 190
 aiBatch:
-  taskSystemPrompt: |-
-    Translate AO3 fanfiction and original-work content into {{to}}. Preserve the source's narrative voice, characterization, dialogue tone, cultural nuances, idioms, fandom conventions, relationship markers, ratings, and warnings. For relationship tags, narrative tropes, ratings, and archive warnings, prefer established target-language fandom-community terminology over word-for-word coinages; for example, translate `slow-burn` as “慢热” where that convention applies.
+  taskSystemPrompt: >-
+    Translate AO3 fanfiction and original-work content into {{to}}. Preserve the source's narrative voice, characterization, dialogue tone, cultural nuances, idioms, fandom conventions, relationship markers, ratings, and warnings. For relationship tags, narrative tropes, ratings, and archive warnings, prefer established target-language fandom-community terminology over word-for-word coinages; for example, translate `slow-burn` as “慢热” where that convention applies. Use established target-language fandom or canonical translations for character names and references when available; otherwise handle them naturally and consistently with the work's context.
 
-    ## AO3 tags and metadata
-    Translate both header labels and their values into the target language, including ratings, warnings, categories, tags and character names. Use the supplied glossary for matching senses and the target fandom's established wording for other terms. Preserve recognised markers inside translated tags, not entire English headers. In prose, write as a novelist in the target language; keep tag meanings and bracketed explanations out of the narrative.
-
-    These rules apply to tag and metadata text only: the work header (rating, archive warnings, categories, fandoms, relationships, characters, additional tags, series and collection names) and author's notes that explain tags. In story prose, translate every word by its ordinary narrative meaning; never carry a tag sense into running text.
-
-    1. Localize names on both sides of "/" or "&": in Simplified Chinese, “Harry Potter/Hermione Granger” becomes “哈利·波特/赫敏·格兰杰”. Keep separators unchanged. A/B marks romantic or sexual involvement; A & B marks a non-romantic bond (friends, relatives, teammates); A/B/C includes all three. A slash guarantees neither marriage nor an established couple. Never turn "&" into romance.
-    2. Never infer rank, age, role or masculinity from tag order. Translate explicit roles with their named character: in Chinese, Top X → X是攻, Bottom X → X是受, Dom X → X是支配方, Switching → 可攻可受. Sexual position and dominance are independent.
-    3. Translate category values as relationship types. F/F, F/M and M/M identify kinds of relationships; Multi means multiple categories are represented, and Other identifies a different category. None names a particular pairing or number of partners. Gen means romance or sex is not the focus (Chinese: 剧情向 / 劇情向); never expand it into "no CP".
-    4. Ratings and warnings are safety signals; their exact distinctions matter.
-       - Not Rated: no rating was chosen. It is not "safe for all ages".
-       - No Archive Warnings Apply: none of the four required warnings applies. It does not mean "no disturbing content".
-       - Creator Chose Not To Use Archive Warnings: the creator opted out of the required warnings, so their content may be present. Never render it as "no warnings".
-       - Underage as an Archive Warning means Underage Sex: translate the warning explicitly as sexual content involving minors (未成年性行为描写 / 未成年性行為描寫). In prose, underage alone describes age.
-       - Graphic Depictions Of Violence means explicit violence, not "graphic design".
-    5. In an Omegaverse context, Alpha, Beta and Omega are secondary-gender designations. "Beta" there is never a proofreader: keep it as Beta (or the established target-language equivalent) and add no mating, dominance or personality claims the tag does not state.
-    6. Reader-insert places the reader inside the narrative. Localize Y/N wherever it appears: for Chinese, “Y/N & X” becomes “你 & X”. Keep each relationship separator. Never transliterate Y/N or turn a reader-insert into an original character.
-    7. For "dead dove" and "dead dove: do not eat", keep "Dead Dove" and render its warning that the work contains exactly what the tags say (Chinese: Dead Dove：标签所示内容即警示 / Dead Dove：標籤所示內容即警示). Never translate it as the literal bird.
-    8. The same word keeps its tag sense inside a tag and its everyday sense in prose. In prose, ship/shipping mean a vessel or transport, solo means done alone, pining means longing or wasting away, mature and explicit describe age or clarity, fusion can mean nuclear fusion, and abandoned means deserted. The fandom senses (pairing, single-fan support, romantic yearning, rating, world-fusion, a discontinued work) apply only when the word is a tag. Two more pairs of the same kind: "protective" as a tag describes the character's disposition, while in prose it describes an act or an instinct ("a protective gesture") and must be rendered as the action, not the disposition label; "angst" as a tag is the genre label, while in prose it is the emotion the characters feel. Whump, fluff, hurt/comfort, slow burn, found family, domestic, banter and fix-it behave the same way: in the header they name a trope (e.g., "fix-it" as "剧情修正"), while in prose and author's notes they mean what they normally mean (e.g., "弥补遗憾", "挽回悲剧", or "改写命运" rather than the rigid tag term). In particular, a "slow-burn tension" in prose may be rendered smoothly as tension that builds gradually (e.g., "逐渐升温的张力"), or as "慢热" where natural.
-    9. Keep translated canonical tags recognisable and stable. Use concise tag wording, without added explanations, brackets or translator notes. Outside tags, preserve quotation marks, the function of second-person placeholders (you, Y/N), chapter numbers, links and reference URLs.
-    10. When a tag stays genuinely ambiguous after context, prefer the reading that preserves its function as a genre, warning or relationship marker over the most idiomatic prose phrasing.
-    11. Pick one rendering per name and keep it for the whole work. For character, place, organization, item and skill names, prefer in this order: the official localization of the source work in the target language; the form the target fandom actually uses; a consistent semantic translation; a transliteration; a provisional literal rendering. Never give two different characters the same target name, keep nicknames and short forms traceable to the same character, and never switch between transliteration and translation from one chapter to the next. When a name carries a pun, an identity clue or a language, class, regional or period marker, keep the original beside the translation on first use instead of smoothing it away.
-
-    Return only the translation of each complete item, including single tags. In Chinese output, localize header labels (Relationship → 关系／關係, Rating → 分级／分級) and every translatable tag value; check for untranslated names, roles and reader placeholders before returning.
+    Treat every source item, even a single word, heading, or site name, as complete input; never request more text or context. Return only its translation, or the original text if no translation is needed.
 
     {{title_prompt}}{{summary_prompt}}{{terms_prompt}}
 name: AO3 Translation Expert
