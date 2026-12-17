@@ -9,7 +9,15 @@ on:
   workflow_dispatch:
 
 jobs:
+  check:
+    if: github.event_name == 'push'
+    uses: ./.github/workflows/prompt_tokens.yml
+    permissions:
+      contents: read
+
   build:
+    needs: check
+    if: ${{ !cancelled() && (github.event_name == 'workflow_dispatch' || needs.check.result == 'success') }}
     runs-on: ubuntu-latest
     steps:
       - run: |

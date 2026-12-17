@@ -1,0 +1,27 @@
+name: 专家版本与提示词检查
+
+on:
+  pull_request:
+    paths:
+      - 'plugins/*.yml'
+      - 'plugins/*.yaml'
+      - '.github/scripts/prompt_tokens.py'
+      - '.github/workflows/prompt_tokens.yml'
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v6
+      - name: 检查专家版本和提示词 token 增幅
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: uv run .github/scripts/prompt_tokens.py "$BASE_SHA" HEAD

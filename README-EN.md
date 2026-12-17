@@ -76,6 +76,20 @@ aiBatch: Reliable batch processing configuration for current extensions. Experts
 Test cases: Development-only sidecar cases may be stored at `plugins/__tests__/<expert-id>.test.yml`; these files are not expert configuration and are not part of the published expert version
 ```
 
+CI matches experts by `id` against the PR base or the previous tip of `main` or
+`develop` on push. Use a three-part numeric `version` and never lower it. Bump
+it whenever you add, edit, remove, or revert prompts, including batch prompts,
+language overrides, version-specific templates, and `env` placeholders. For
+example, to restore the prompts from `1.1.6` after releasing `1.1.8`, publish
+them as `1.1.9`. Name or description changes alone can keep the same version.
+
+On pull requests and pushes to `main` or `develop`, CI compares existing prompt
+templates field by field using `o200k_base`. If any field grows by more than
+50%, CI reports a “token 大幅消耗” error even after a version bump. Estimates
+include literal placeholders. Actual usage depends on the model and the values
+inserted at runtime. A failed version or token check prevents that push from
+triggering an automatic build. Manual builds remain available.
+
 For reference, here is a prompt about two-step paraphrasing (first literal
 translation, then paraphrasing):
 
